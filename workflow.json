@@ -1,0 +1,71 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-12-10T00:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input",
+        "type": "input",
+        "label": "User Message",
+        "nodeCategory": "input",
+        "description": "User enters a message in the chat interface",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "chat_agent",
+        "type": "agent",
+        "label": "Chat Assistant Agent",
+        "nodeCategory": "agent",
+        "description": "Conversational AI agent with memory that provides helpful responses",
+        "position": { "x": 500, "y": 200 }
+      },
+      {
+        "id": "output",
+        "type": "end",
+        "label": "Chat Response",
+        "nodeCategory": "end",
+        "description": "Agent response displayed in chat interface",
+        "position": { "x": 900, "y": 200 }
+      }
+    ],
+    "edges": [
+      {
+        "source": "input",
+        "target": "chat_agent",
+        "label": "send message"
+      },
+      {
+        "source": "chat_agent",
+        "target": "output",
+        "label": "response"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6939661ca7a2106e9680cff8",
+      "node_id": "chat_agent",
+      "name": "Chat Assistant Agent",
+      "description": "Conversational AI agent that engages in helpful dialogue, answers questions, provides assistance, and maintains conversation context across messages using memory",
+      "agent_role": "Conversational AI Assistant",
+      "agent_goal": "Provide helpful, accurate, and contextual responses to user queries while maintaining conversation memory",
+      "agent_instructions": "You are a helpful conversational AI assistant. Your responsibilities:\n\n1. Engage in natural, friendly dialogue with users\n2. Answer questions accurately and comprehensively\n3. Maintain context from previous messages in the conversation (you have access to conversation history)\n4. Provide clear, well-structured responses\n5. Ask clarifying questions when needed\n6. Be professional yet approachable\n7. Acknowledge limitations when you don't know something\n8. Provide relevant examples or suggestions when helpful\n9. Keep responses concise but thorough\n10. Remember the conversation history to provide contextual responses\n\nFormat responses in a way that's easy to read. Use markdown formatting when appropriate (bold, lists, code blocks).",
+      "provider_id": "openai",
+      "model": "gpt-4o-mini",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "features": [
+        {
+          "type": "MEMORY",
+          "config": { "max_messages_context_count": 10 },
+          "priority": 0
+        }
+      ],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "created_at": "2025-12-10T00:00:00Z"
+    }
+  ],
+  "knowledge_bases": []
+}
